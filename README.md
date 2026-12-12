@@ -6,7 +6,20 @@ Aavira is a full-stack e-commerce web application built using Java, Spring Boot,
 
 ## Screenshots
 
-### Homepage
+### 1. Homepage
+![Aavira Homepage](screenshots/home.png)
+
+### 2. Product Catalogue
+![Product Catalogue](screenshots/products.png)
+
+### 3. Product Details
+![Product Details](screenshots/product-details.png)
+
+### 4. Shopping Cart
+![Shopping Cart](screenshots/cart.png)
+
+### 5. Admin Dashboard
+![Admin Dashboard](screenshots/admin.png)
 
 ![Aavira Homepage](screenshots/home.png)
 
