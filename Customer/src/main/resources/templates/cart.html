@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart | Aavira</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        body {
+            background: #fffaff;
+            color: #493b59;
+        }
+
+        header {
+            background: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 3px 15px #eee5f4;
+        }
+
+        header h1 {
+            color: #8056b0;
+            font-size: 29px;
+        }
+
+        header a {
+            text-decoration: none;
+            color: #7552a3;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 40px 6%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .heading h2 {
+            color: #7552a3;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #92849c;
+        }
+
+        .cart-item {
+            background: white;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px rgba(117,82,163,0.09);
+            border: 1px solid #f0e8f7;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .cart-item img {
+            width: 125px;
+            height: 135px;
+            object-fit: cover;
+            border-radius: 13px;
+            background: #f2eaff;
+        }
+
+        .details {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .details h3 {
+            color: #604482;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .details p {
+            color: #82758e;
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        .quantity {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-top: 15px;
+        }
+
+        .quantity button {
+            background: #eee5fa;
+            color: #7552a3;
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            font-size: 19px;
+            cursor: pointer;
+        }
+
+        .quantity button:hover {
+            background: #d9c7f2;
+        }
+
+        .quantity span {
+            font-weight: bold;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .remove-btn {
+            background: #fff0f0;
+            color: #b33;
+            border: none;
+            padding: 11px 17px;
+            border-radius: 22px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .remove-btn:hover {
+            background: #ffe0e0;
+        }
+
+        .total {
+            background: linear-gradient(120deg, #e9ddff, #f6edff);
+            padding: 28px;
+            border-radius: 20px;
+            text-align: right;
+            margin-top: 30px;
+            box-shadow: 0 4px 15px #e5dced;
+        }
+
+        .total h2 {
+            color: #604482;
+            font-size: 27px;
+            margin-bottom: 20px;
+        }
+
+        .continue-btn,
+        .checkout-btn {
+            display: inline-block;
+            padding: 13px 23px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        .continue-btn {
+            background: white;
+            color: #7552a3;
+            border: 1px solid #d9c7f2;
+        }
+
+        .checkout-btn {
+            background: #9875ca;
+            color: white;
+        }
+
+        .checkout-btn:hover {
+            background: #7552a3;
+        }
+
+        .empty {
+            background: white;
+            padding: 55px 20px;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px #e5dced;
+        }
+
+        .empty h3 {
+            color: #7552a3;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .empty p {
+            color: #82758e;
+            margin-bottom: 20px;
+        }
+
+        .empty-icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            background: #e9ddff;
+            padding: 30px;
+            text-align: center;
+            margin-top: 50px;
+            line-height: 1.8;
+        }
+
+        footer h3 {
+            color: #7552a3;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+            }
+
+            .container {
+                padding: 28px 5%;
+            }
+
+            .cart-item {
+                gap: 15px;
+                padding: 15px;
+            }
+
+            .cart-item img {
+                width: 95px;
+                height: 110px;
+            }
+
+            .remove-btn {
+                width: 100%;
+            }
+
+            .total {
+                text-align: center;
+            }
+
+            .total h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>AAVIRA ✨</h1>
+    <a href="/products">← Continue Shopping</a>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h2>My Shopping Cart 🛒</h2>
+        <p>Your favourite finds are waiting for you!</p>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="total" id="totalSection" style="display:none;">
+        <h2>Total: ₹<span id="totalAmount">0</span></h2>
+
+        <a href="/products" class="continue-btn">
+            Continue Shopping
+        </a>
+
+        <a href="/checkout" class="checkout-btn">
+            Proceed to Checkout →
+        </a>
+    </div>
+
+</div>
+
+<footer>
+    <h3>AAVIRA ✨</h3>
+    <p>Little things. Lovely finds. Beautiful experiences.</p>
+    <p>© 2026 Aavira. All rights reserved. 💜</p>
+</footer>
+
+<script>
+    function displayCart() {
+        let cart = JSON.parse(localStorage.getItem("aaviraCart")) || [];
+        let container = document.getElementById("cartItems");
+        let total = 0;
+
+        container.innerHTML = "";
+
+        if (cart.length === 0) {
+            container.innerHTML = `
+                <div class="empty">
+                    <div class="empty-icon">🛍️</div>
+                    <h3>Your cart is empty!</h3>
+                    <p>Explore Aavira and add your favourite products.</p>
+                    <a href="/products" class="checkout-btn">Shop Now →</a>
+                </div>`;
+
+            document.getElementById("totalSection").style.display = "none";
+            return;
+        }
+
+        cart.forEach((item, index) => {
+            total += Number(item.price) * Number(item.quantity);
+
+            let div = document.createElement("div");
+            div.className = "cart-item";
+
+            let img = document.createElement("img");
+            img.src = item.image || "";
+            img.alt = item.name;
+
+            if (!item.image) {
+                img.style.display = "none";
+            }
+
+            img.onerror = function() {
+                this.style.display = "none";
+            };
+
+            let details = document.createElement("div");
+            details.className = "details";
+
+            let name = document.createElement("h3");
+            name.textContent = item.name;
+
+            let price = document.createElement("p");
+            price.textContent = "Price: ₹" + item.price;
+
+            let subtotal = document.createElement("p");
+            subtotal.textContent =
+                "Subtotal: ₹" + (item.price * item.quantity);
+
+            let quantity = document.createElement("div");
+            quantity.className = "quantity";
+
+            let minus = document.createElement("button");
+            minus.textContent = "−";
+            minus.onclick = () => changeQuantity(index, -1);
+
+            let count = document.createElement("span");
+            count.textContent = item.quantity;
+
+            let plus = document.createElement("button");
+            plus.textContent = "+";
+            plus.onclick = () => changeQuantity(index, 1);
+
+            let remove = document.createElement("button");
+            remove.className = "remove-btn";
+            remove.textContent = "🗑 Remove";
+            remove.onclick = () => removeItem(index);
+
+            quantity.append(minus, count, plus);
+            details.append(name, price, subtotal, quantity);
+            div.append(img, details, remove);
+            container.appendChild(div);
+        });
+
+        document.getElementById("totalAmount").textContent = total.toFixed(2);
+        document.getElementById("totalSection").style.display = "block";
+    }
+
+    function changeQuantity(index, change) {
+        let cart = JSON.parse(localStorage.getItem("aaviraCart")) || [];
+
+        cart[index].quantity += change;
+
+        if (cart[index].quantity <= 0) {
+            cart.splice(index, 1);
+        }
+
+        localStorage.setItem("aaviraCart", JSON.stringify(cart));
+        displayCart();
+    }
+
+    function removeItem(index) {
+        let cart = JSON.parse(localStorage.getItem("aaviraCart")) || [];
+
+        cart.splice(index, 1);
+
+        localStorage.setItem("aaviraCart", JSON.stringify(cart));
+        displayCart();
+    }
+
+    displayCart();
+</script>
+
+</body>
+</html>

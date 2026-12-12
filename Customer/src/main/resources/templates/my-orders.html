@@ -1,0 +1,174 @@
+```html
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Orders - Aavira</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #fffaff;
+            color: #493b59;
+        }
+
+        header {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px #00000008;
+        }
+
+        header h1 {
+            color: #9875ca;
+            margin: 0;
+            font-size: 27px;
+            letter-spacing: 1px;
+        }
+
+        header a {
+            text-decoration: none;
+            color: #805bb5;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-heading h2 {
+            color: #805bb5;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #8c8294;
+        }
+
+        .order {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            margin: 22px 0;
+            box-shadow: 0 5px 25px #493b5910;
+            border: 1px solid #f2eaf7;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #f0eaf4;
+        }
+
+        .order-header h3 {
+            margin: 0;
+            color: #805bb5;
+            font-size: 20px;
+        }
+
+        .order-date {
+            color: #91859b;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 9px 16px;
+            border-radius: 25px;
+            background: #f0e8fa;
+            color: #805bb5;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .status.shipped {
+            background: #e6f2ff;
+            color: #2875b8;
+        }
+
+        .status.delivered {
+            background: #e4f7eb;
+            color: #27834b;
+        }
+
+        .status.cancelled {
+            background: #ffe9e9;
+            color: #c23d3d;
+        }
+
+        .section-title {
+            color: #805bb5;
+            font-size: 16px;
+            margin: 22px 0 12px;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 14px 0;
+            border-bottom: 1px solid #f2edf5;
+        }
+
+        .item:last-child {
+            border-bottom: none;
+        }
+
+        .item-name {
+            font-weight: bold;
+            color: #493b59;
+        }
+
+        .item-details {
+            color: #91859b;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .item-price {
+            font-weight: bold;
+            color: #805bb5;
+            white-space: nowrap;
+        }
+
+        .address-box {
+            background: #fffaff;
+            padding: 15px;
+            border-radius: 12px;
+            color: #71627f;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-top: 1px solid #f0eaf4;
+            margin-top: 18px;
+            padding-top: 18px;
+        }
+
+        .total

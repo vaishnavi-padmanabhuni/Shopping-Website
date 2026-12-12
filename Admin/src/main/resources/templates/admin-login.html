@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Aavira</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f8efff, #e8f7f2, #fff0e8);
+        }
+
+        .login-box {
+            width: 90%;
+            max-width: 420px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(80, 50, 100, 0.12);
+        }
+
+        h1 {
+            text-align: center;
+            color: #604477;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #93839c;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            color: #493557;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dfd2e8;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #9672b3;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 8px;
+            background: #604477;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #493557;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .error {
+            color: #c0394b;
+        }
+
+        .success {
+            color: #27834c;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <h1>Aavira</h1>
+    <p class="subtitle">Administrator Login</p>
+
+    <form th:action="@{/login}" method="post">
+
+        <label>Admin Username</label>
+        <input type="text"
+               name="username"
+               placeholder="Enter username"
+               required
+               autofocus>
+
+        <label>Password</label>
+        <input type="password"
+               name="password"
+               placeholder="Enter password"
+               required>
+
+        <button type="submit">Login to Dashboard</button>
+
+    </form>
+
+    <p class="message error" th:if="${param.error}">
+        Invalid username or password.
+    </p>
+
+    <p class="message success" th:if="${param.logout}">
+        You have logged out successfully.
+    </p>
+
+</div>
+
+</body>
+</html>

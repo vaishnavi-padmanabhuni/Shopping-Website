@@ -1,0 +1,513 @@
+```html
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aavira - Product Reviews</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #fffaff;
+            color: #493b59;
+        }
+
+        header {
+            background: #eadcf5;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 3px 15px #493b5910;
+        }
+
+        header h1 {
+            color: #604477;
+            font-size: 29px;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #493557;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #9875ca;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 45px auto;
+            padding: 0 22px;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .eyebrow {
+            color: #9875ca;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .page-heading h2 {
+            color: #604477;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #91859b;
+            font-size: 14px;
+        }
+
+        .panel {
+            background: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 22px #493b5910;
+            border: 1px solid #f2eafa;
+        }
+
+        h2, h3 {
+            color: #604477;
+        }
+
+        .product-name {
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        .rating-summary {
+            background: #fbf7ff;
+            border-radius: 15px;
+            padding: 22px;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .average {
+            color: #d69b24;
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .average-details {
+            color: #91859b;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .stars {
+            color: #e5a52b;
+            font-size: 21px;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 22px;
+        }
+
+        .review {
+            padding: 22px 0;
+            border-bottom: 1px solid #f0e9f5;
+        }
+
+        .review:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .review-stars {
+            color: #e5a52b;
+            font-size: 19px;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        .review-comment {
+            color: #6d6174;
+            line-height: 1.8;
+            font-size: 15px;
+            margin-bottom: 13px;
+        }
+
+        .review-meta {
+            color: #a18da9;
+            font-size: 12px;
+        }
+
+        .empty-reviews {
+            text-align: center;
+            background: #fbf7ff;
+            padding: 30px 15px;
+            border-radius: 13px;
+            color: #91859b;
+            line-height: 1.8;
+        }
+
+        .empty-reviews span {
+            display: block;
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .success {
+            color: #27834c;
+            background: #eaf8ef;
+            padding: 13px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .error {
+            color: #c0392b;
+            background: #fff0ef;
+            padding: 13px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .form-description {
+            color: #91859b;
+            font-size: 14px;
+            margin: 10px 0 23px;
+            line-height: 1.7;
+        }
+
+        label {
+            display: block;
+            color: #604477;
+            font-weight: bold;
+            margin: 20px 0 10px;
+            font-size: 14px;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e2d5ed;
+            border-radius: 12px;
+            background: #fffaff;
+            color: #493b59;
+            font-size: 14px;
+            outline: none;
+        }
+
+        select:focus, textarea:focus {
+            border-color: #9875ca;
+            box-shadow: 0 0 0 3px #9875ca20;
+        }
+
+        textarea {
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        button {
+            background: linear-gradient(135deg,#9875ca,#b18bdf);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-size: 15px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #805bb5;
+            transform: translateY(-2px);
+        }
+
+        .notice {
+            background: #fbf7ff;
+            color: #725b84;
+            padding: 18px;
+            border-radius: 12px;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .notice a {
+            color: #805bb5;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #805bb5;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        footer {
+            background: #eadcf5;
+            color: #604477;
+            text-align: center;
+            padding: 25px;
+            margin-top: 65px;
+            font-size: 14px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .page-heading h2 {
+                font-size: 27px;
+            }
+
+            .panel {
+                padding: 22px 18px;
+            }
+
+            .rating-summary {
+                gap: 12px;
+            }
+
+            .average {
+                font-size: 30px;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>AAVIRA ✨</h1>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/products">Products</a>
+        <a href="/cart">Cart</a>
+        <a href="/wishlist">Wishlist ❤️</a>
+        <a href="/my-orders">My Orders</a>
+        <a href="/profile">My Profile</a>
+        <a href="/logout">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <a href="/products" class="back-link">
+        ← Back to Products
+    </a>
+
+    <div class="page-heading">
+        <p class="eyebrow">REAL CUSTOMER EXPERIENCES</p>
+        <h2>Reviews & Ratings ⭐</h2>
+        <p>See what customers think about this product.</p>
+    </div>
+
+    <div class="panel">
+
+        <h2 class="product-name"
+            th:text="${product.name}">
+            Product Name
+        </h2>
+
+        <div class="rating-summary">
+
+            <div class="average">
+                <span th:text="${#numbers.formatDecimal(averageRating, 1, 1)}">0.0</span>
+                <span style="font-size:22px;">★</span>
+            </div>
+
+            <div class="average-details">
+                <div class="stars">★★★★★</div>
+                <p>
+                    Based on
+                    <strong th:text="${reviewCount}">0</strong>
+                    customer review(s)
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <h2 class="section-title">Customer Reviews</h2>
+
+        <div th:if="${#lists.isEmpty(reviews)}"
+             class="empty-reviews">
+
+            <span>💜</span>
+            <strong>No reviews yet!</strong>
+            <p>Be the first customer to share your experience.</p>
+
+        </div>
+
+        <div th:each="review : ${reviews}"
+             class="review">
+
+            <div class="review-stars">
+                <span th:text="${'★'.repeat(review.rating)}"></span><span
+                    style="color:#ddd"
+                    th:text="${'★'.repeat(5-review.rating)}"></span>
+            </div>
+
+            <p class="review-comment"
+               th:text="${review.comment}">
+            </p>
+
+            <small class="review-meta">
+                Customer #<span th:text="${review.customerId}"></span>
+                &nbsp; · &nbsp;
+                <span th:text="${review.createdAt != null ? #temporals.format(review.createdAt, 'dd MMM yyyy') : ''}"></span>
+            </small>
+
+        </div>
+
+    </div>
+
+    <div class="panel"
+         th:if="${session.customerId != null}">
+
+        <h2 class="section-title">Share Your Experience 💜</h2>
+
+        <p class="form-description">
+            Your feedback helps other customers make better shopping decisions.
+        </p>
+
+        <p class="success"
+           th:if="${success}"
+           th:text="${success}">
+        </p>
+
+        <p class="error"
+           th:if="${error}"
+           th:text="${error}">
+        </p>
+
+        <div th:if="${hasPurchased}">
+
+            <form action="/reviews/submit" method="post">
+
+                <input type="hidden"
+                       name="productId"
+                       th:value="${product.id}">
+
+                <label>Your Rating</label>
+
+                <select name="rating" required>
+                    <option value="">Select your rating</option>
+                    <option value="5"
+                            th:selected="${existingReview != null and existingReview.rating == 5}">
+                        ★★★★★ - Excellent
+                    </option>
+                    <option value="4"
+                            th:selected="${existingReview != null and existingReview.rating == 4}">
+                        ★★★★ - Very Good
+                    </option>
+                    <option value="3"
+                            th:selected="${existingReview != null and existingReview.rating == 3}">
+                        ★★★ - Good
+                    </option>
+                    <option value="2"
+                            th:selected="${existingReview != null and existingReview.rating == 2}">
+                        ★★ - Fair
+                    </option>
+                    <option value="1"
+                            th:selected="${existingReview != null and existingReview.rating == 1}">
+                        ★ - Poor
+                    </option>
+                </select>
+
+                <label>Your Comment</label>
+
+                <textarea name="comment"
+                          rows="5"
+                          maxlength="1000"
+                          required
+                          th:text="${existingReview != null ? existingReview.comment : ''}"
+                          placeholder="Tell us what you liked or what could be better..."></textarea>
+
+                <button type="submit"
+                        th:text="${existingReview != null ? 'Update My Review' : 'Submit My Review'}">
+                    Submit Review
+                </button>
+
+            </form>
+
+        </div>
+
+        <div th:unless="${hasPurchased}"
+             class="notice">
+            🛍️ You need to purchase this product before you can review it.
+            <br>
+            Thank you for shopping with Aavira!
+        </div>
+
+    </div>
+
+    <div class="panel"
+         th:if="${session.customerId == null}">
+
+        <h3>Want to share your experience?</h3>
+
+        <p class="form-description">
+            Login to your Aavira account to write a review.
+        </p>
+
+        <div class="notice">
+            Please <a href="/login">Login</a> to continue.
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Aavira. Made with love ❤️
+</footer>
+
+</body>
+</html>
+```

@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aavira Admin Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fffaff;
+            color: #493b59;
+        }
+
+        header {
+            background: #e9ddff;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            color: #7552a3;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #493b59;
+            font-weight: bold;
+        }
+
+        .logout-btn {
+            background: #9875ca;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .container {
+            padding: 40px 6%;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            color: #7552a3;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #82758e;
+        }
+
+        .section-title {
+            color: #7552a3;
+            margin-bottom: 18px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 4px 18px #e9ddf2;
+            border: 1px solid #f0e8f8;
+        }
+
+        .card .emoji {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #7552a3;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #82758e;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .card a {
+            display: inline-block;
+            background: #9875ca;
+            color: white;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 20px;
+        }
+
+        .bottom {
+            background: #f1eaff;
+            padding: 25px;
+            border-radius: 16px;
+            line-height: 1.8;
+        }
+
+        .bottom h3 {
+            color: #7552a3;
+            margin-bottom: 8px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            nav {
+                gap: 13px;
+            }
+
+            .container {
+                padding: 28px 5%;
+            }
+
+            .welcome h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>AAVIRA ✨ Admin</h1>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/products">Products</a>
+        <a href="/orders">Orders</a>
+        <a href="/reviews">Reviews</a>
+
+        <form th:action="@{/logout}" method="post">
+            <button class="logout-btn" type="submit">Logout</button>
+        </form>
+    </nav>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>Welcome to Aavira Admin! 💜</h2>
+        <p>Manage your store, products, customer orders and reviews from one place.</p>
+    </div>
+
+    <h2 class="section-title">Store Management</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="emoji">🛍️</div>
+            <h3>Products</h3>
+            <p>Add new products, update your catalogue and remove products.</p>
+            <a href="/products">Manage Products</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📦</div>
+            <h3>Orders</h3>
+            <p>View customer orders and manage their delivery status.</p>
+            <a href="/orders">Manage Orders</a>
+        </div>
+
+        <div class="card">
+            <div class="emoji">⭐</div>
+            <h3>Reviews</h3>
+            <p>View customer feedback and manage product reviews.</p>
+            <a href="/reviews">Manage Reviews</a>
+        </div>
+
+    </div>
+
+    <div class="bottom">
+        <h3>✨ Aavira Store Administration</h3>
+        <p>Your store management centre is ready.</p>
+        <p>Keep your products updated and make every customer experience special.</p>
+    </div>
+
+</div>
+
+</body>
+</html>

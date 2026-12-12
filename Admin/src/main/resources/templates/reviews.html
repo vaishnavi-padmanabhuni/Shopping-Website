@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aavira - Customer Reviews</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #fffaff;
+            color: #493b59;
+        }
+
+        header {
+            background: #e9ddff;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            color: #7552a3;
+            margin: 0;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #493b59;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 35px 6%;
+        }
+
+        h2 {
+            color: #7552a3;
+        }
+
+        .message {
+            padding: 12px;
+            background: #e8f8ed;
+            color: #24733c;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .error {
+            background: #ffe8e8;
+            color: #b83232;
+        }
+
+        .review-card {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px #e5dced;
+            margin-bottom: 20px;
+        }
+
+        .stars {
+            color: #e5a52b;
+            font-size: 23px;
+        }
+
+        .details {
+            color: #88749c;
+            font-size: 14px;
+        }
+
+        .comment {
+            line-height: 1.6;
+            margin: 15px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .delete-btn {
+            background: #d95368;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #b83248;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        footer {
+            background: #e9ddff;
+            text-align: center;
+            padding: 22px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+
+<header>
+    <h1>AAVIRA ✨</h1>
+
+    <nav style="display:flex; align-items:center; gap:20px;">
+        <a href="/">Dashboard</a>
+        <a href="/products">Products</a>
+        <a href="/orders">Orders</a>
+        <a href="/reviews">Reviews</a>
+
+        <form th:action="@{/logout}" method="post" style="margin:0;">
+            <button type="submit"
+                    style="background:#9875ca; color:white; border:none;
+                           padding:10px 18px; border-radius:20px; cursor:pointer;">
+                Logout
+            </button>
+        </form>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h2>Customer Reviews ⭐</h2>
+    <p>Manage product ratings and customer feedback.</p>
+
+    <p class="message"
+       th:if="${success}"
+       th:text="${success}"></p>
+
+    <p class="message error"
+       th:if="${error}"
+       th:text="${error}"></p>
+
+    <div th:if="${#lists.isEmpty(reviews)}" class="empty">
+        <h3>No customer reviews yet!</h3>
+        <p>Reviews submitted by customers will appear here.</p>
+    </div>
+
+    <div th:each="review : ${reviews}" class="review-card">
+
+        <h3>
+            Product ID:
+            <span th:text="${review.productId}"></span>
+        </h3>
+
+        <p class="details">
+            Customer ID:
+            <span th:text="${review.customerId}"></span>
+        </p>
+
+        <div class="stars">
+            <span th:text="${'★'.repeat(review.rating)}"></span><span
+                style="color:#ddd"
+                th:text="${'★'.repeat(5-review.rating)}"></span>
+        </div>
+
+        <p class="comment" th:text="${review.comment}"></p>
+
+        <p class="details">
+            Submitted:
+            <span th:text="${review.createdAt != null ? #temporals.format(review.createdAt, 'dd-MM-yyyy HH:mm') : 'Date unavailable'}"></span>
+        </p>
+
+        <form action="/reviews/delete" method="post"
+              onsubmit="return confirm('Are you sure you want to delete this review?');">
+
+            <input type="hidden"
+                   name="reviewId"
+                   th:value="${review.id}">
+
+            <button type="submit" class="delete-btn">
+                Delete Review
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Aavira Admin. All rights reserved. 💜
+</footer>
+
+</body>
+</html>

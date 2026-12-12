@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aavira - Manage Orders</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #fffaff;
+            color: #493b59;
+        }
+
+        header {
+            background: #e9ddff;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            color: #7552a3;
+            margin: 0;
+        }
+
+        nav a {
+            color: #493b59;
+            text-decoration: none;
+            font-weight: bold;
+            margin-left: 20px;
+        }
+
+        .container {
+            padding: 35px 6%;
+        }
+
+        h2 {
+            color: #7552a3;
+            margin-bottom: 25px;
+        }
+
+        .order-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .order-header h3 {
+            color: #8056b0;
+            margin: 0;
+        }
+
+        .details p {
+            margin: 9px 0;
+        }
+
+        .items {
+            margin-top: 20px;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .item img {
+            width: 65px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .total {
+            text-align: right;
+            color: #8056b0;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .status-form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        select {
+            padding: 10px;
+            border: 1px solid #cbb9e8;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #9875ca;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 15px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                padding: 25px 4%;
+            }
+
+            .order-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Aavira ✨ Admin</h1>
+
+    <nav style="display:flex; align-items:center; gap:20px;">
+        <a href="/">Dashboard</a>
+        <a href="/products">Products</a>
+        <a href="/orders">Orders</a>
+
+        <form th:action="@{/logout}" method="post" style="margin:0;">
+            <button type="submit"
+                    style="background:#9875ca; color:white; border:none;
+                           padding:10px 18px; border-radius:20px; cursor:pointer;">
+                Logout
+            </button>
+        </form>
+    </nav>
+</header>
+<div class="container">
+
+    <h2>Customer Orders</h2>
+
+    <div th:if="${#lists.isEmpty(orders)}" class="empty">
+        <h3>No orders yet!</h3>
+        <p>Customer orders will appear here.</p>
+    </div>
+
+    <div th:each="order : ${orders}" class="order-card">
+
+        <div class="order-header">
+            <h3>
+                Order #<span th:text="${order.id}"></span>
+            </h3>
+
+            <strong th:text="${order.status}"></strong>
+        </div>
+
+        <div class="details">
+
+            <p>
+                <strong>Customer:</strong>
+                <span th:text="${order.customer.name}"></span>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <span th:text="${order.customer.email}"></span>
+            </p>
+
+            <p>
+                <strong>Delivery Address:</strong>
+                <span th:text="${order.address}"></span>
+            </p>
+
+            <p>
+                <strong>Order Date:</strong>
+                <span th:text="${order.orderDate != null ? #temporals.format(order.orderDate, 'dd-MM-yyyy HH:mm') : 'Not available'}"></span>
+            </p>
+
+        </div>
+
+        <div class="items">
+            <h3>Ordered Products</h3>
+
+            <div th:each="item : ${order.items}" class="item">
+
+                <img th:if="${item.imageUrl != null and !#strings.isEmpty(item.imageUrl)}"
+                     th:src="${item.imageUrl}"
+                     alt="Product image">
+
+                <div>
+                    <strong th:text="${item.productName}"></strong>
+
+                    <p>
+                        ₹<span th:text="${item.price}"></span>
+                        ×
+                        <span th:text="${item.quantity}"></span>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="total">
+            Total: ₹<span th:text="${order.totalAmount}"></span>
+        </div>
+
+        <form th:action="@{/orders/update-status}" method="post"
+              class="status-form">
+
+            <input type="hidden" name="orderId"
+                   th:value="${order.id}">
+
+            <select name="status" required>
+                <option value="Pending"
+                        th:selected="${order.status == 'Pending'}">
+                    Pending
+                </option>
+
+                <option value="Shipped"
+                        th:selected="${order.status == 'Shipped'}">
+                    Shipped
+                </option>
+
+                <option value="Delivered"
+                        th:selected="${order.status == 'Delivered'}">
+                    Delivered
+                </option>
+
+                <option value="Cancelled"
+                        th:selected="${order.status == 'Cancelled'}">
+                    Cancelled
+                </option>
+            </select>
+
+            <button type="submit">Update Status</button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aavira | Discover Your Style</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: #fffaff;
+            color: #493b59;
+        }
+
+        header {
+            background: rgba(255,250,255,0.97);
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 2px 15px #eee5f4;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        header h1 {
+            color: #8056b0;
+            font-size: 30px;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #493b59;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        nav a:hover { color: #9875ca; }
+
+        .welcome-user {
+            font-size: 14px;
+            color: #8056b0;
+        }
+
+        .search-section {
+            padding: 25px 6%;
+            text-align: center;
+        }
+
+        .search-box {
+            display: flex;
+            max-width: 620px;
+            margin: auto;
+            gap: 10px;
+        }
+
+        .search-box input {
+            flex: 1;
+            min-width: 0;
+            padding: 15px 20px;
+            border: 1px solid #d9c8ee;
+            border-radius: 30px;
+            font-size: 15px;
+            outline: none;
+            background: white;
+        }
+
+        .search-box input:focus {
+            border-color: #9875ca;
+            box-shadow: 0 0 0 3px #eee5fa;
+        }
+
+        .search-box button,
+        .hero button {
+            padding: 13px 25px;
+            background: #9875ca;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .hero {
+            margin: 15px 6% 35px;
+            padding: 85px 25px;
+            text-align: center;
+            border-radius: 25px;
+            background: linear-gradient(120deg, #e9ddff, #d9f3e6, #ffe6df);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.7);
+            padding: 9px 18px;
+            border-radius: 25px;
+            color: #8056b0;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 {
+            font-size: clamp(32px, 5vw, 52px);
+            color: #634486;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: #665873;
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        .hero button {
+            padding: 15px 32px;
+            transition: 0.3s;
+        }
+
+        .hero button:hover,
+        .search-box button:hover {
+            background: #7552a3;
+            transform: translateY(-2px);
+        }
+
+        .products {
+            padding: 40px 6%;
+        }
+
+        .section-heading {
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            color: #7552a3;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .section-heading p {
+            color: #92849c;
+            font-size: 14px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px 20px;
+            text-align: center;
+            border-radius: 18px;
+            border: 1px solid #f0e8f7;
+            box-shadow: 0 4px 15px rgba(117,82,163,0.08);
+            transition: 0.3s;
+        }
+
+        .card:hover,
+        .product:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(117,82,163,0.15);
+        }
+
+        .emoji {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #604482;
+        }
+
+        .product {
+            background: white;
+            padding: 28px 20px;
+            border-radius: 18px;
+            text-align: center;
+            border: 1px solid #f0e8f7;
+            box-shadow: 0 4px 15px rgba(117,82,163,0.08);
+            transition: 0.3s;
+        }
+
+        .product .emoji { font-size: 52px; }
+
+        .product h3 {
+            color: #604482;
+            font-size: 17px;
+        }
+
+        .price {
+            color: #8056b0;
+            font-weight: bold;
+            margin: 15px;
+            font-size: 18px;
+        }
+
+        .product button {
+            padding: 11px 22px;
+            background: #9875ca;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .product button:hover { background: #7552a3; }
+
+        .benefits {
+            margin: 30px 6%;
+            padding: 30px;
+            background: #f2ebff;
+            border-radius: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+            text-align: center;
+        }
+
+        .benefit h3 {
+            color: #7552a3;
+            margin-bottom: 8px;
+        }
+
+        .benefit p {
+            font-size: 13px;
+            color: #82758e;
+        }
+
+        footer {
+            background: #e9ddff;
+            padding: 35px 6%;
+            text-align: center;
+            margin-top: 40px;
+            line-height: 1.9;
+        }
+
+        footer h2 {
+            color: #7552a3;
+            margin-bottom: 8px;
+        }
+
+        #noResults {
+            display: none;
+            text-align: center;
+            padding: 25px;
+            color: #8056b0;
+        }
+
+        @media(max-width: 650px) {
+            header {
+                flex-direction: column;
+                padding: 18px 5%;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 13px;
+            }
+
+            .search-box { width: 100%; }
+
+            .hero {
+                padding: 60px 18px;
+                margin: 10px 4% 25px;
+            }
+
+            .products { padding: 30px 5%; }
+
+            .benefits { margin: 20px 5%; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Aavira ✨</h1>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/products">Products</a>
+        <a href="/cart">Cart (<span id="cartCount">0</span>)</a>
+
+        <a th:if="${session.customerId == null}" href="/login">Login</a>
+
+        <span class="welcome-user" th:if="${session.customerId != null}">
+            Hi, <span th:text="${session.customerName}"></span>!
+        </span>
+
+        <a th:if="${session.customerId != null}" href="/profile">My Profile</a>
+        <a th:if="${session.customerId != null}" href="/my-orders">My Orders</a>
+        <a th:if="${session.customerId != null}" href="/logout">Logout</a>
+    </nav>
+</header>
+
+<section class="search-section">
+    <div class="search-box">
+        <input type="text" id="searchInput"
+               placeholder="Search for something you love..."
+               onkeydown="if(event.key === 'Enter') searchProducts()">
+
+        <button type="button" onclick="searchProducts()">Search</button>
+    </div>
+</section>
+
+<section class="hero">
+    <div class="hero-tag">✨ YOUR STYLE, YOUR STORY</div>
+    <h2>Discover Something Beautiful</h2>
+    <p>Explore wonderful finds, everyday essentials and little things<br>
+       that make life more beautiful.</p>
+
+    <button onclick="location.href='/products'">Explore Collection →</button>
+</section>
+
+<section class="products">
+    <div class="section-heading">
+        <h2>Explore Categories</h2>
+        <p>Find something special in every corner of Aavira.</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="emoji">👗</div>
+            <h3>Fashion</h3>
+        </div>
+
+        <div class="card">
+            <div class="emoji">📱</div>
+            <h3>Electronics</h3>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🏠</div>
+            <h3>Home Decor</h3>
+        </div>
+
+        <div class="card">
+            <div class="emoji">💄</div>
+            <h3>Beauty</h3>
+        </div>
+    </div>
+</section>
+
+<section class="products" id="products">
+    <div class="section-heading">
+        <h2>Popular Picks 💜</h2>
+        <p>A few lovely picks to get you started.</p>
+    </div>
+
+    <div class="cards" id="productList">
+
+        <div class="product">
+            <div class="emoji">👗</div>
+            <h3>Elegant Dress</h3>
+            <p class="price">₹1,299</p>
+            <button onclick="addToCart('Elegant Dress',1299)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <div class="emoji">🎧</div>
+            <h3>Wireless Headphones</h3>
+            <p class="price">₹1,999</p>
+            <button onclick="addToCart('Wireless Headphones',1999)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <div class="emoji">💄</div>
+            <h3>Beauty Essentials</h3>
+            <p class="price">₹799</p>
+            <button onclick="addToCart('Beauty Essentials',799)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <div class="emoji">🪴</div>
+            <h3>Decorative Plant</h3>
+            <p class="price">₹499</p>
+            <button onclick="addToCart('Decorative Plant',499)">Add to Cart</button>
+        </div>
+
+    </div>
+
+    <p id="noResults">No products found! Try another search.</p>
+</section>
+
+<section class="benefits">
+    <div class="benefit">
+        <h3>💜 Easy Shopping</h3>
+        <p>A simple and enjoyable shopping experience.</p>
+    </div>
+
+    <div class="benefit">
+        <h3>📦 Order Tracking</h3>
+        <p>Keep track of your orders with ease.</p>
+    </div>
+
+    <div class="benefit">
+        <h3>⭐ Customer Reviews</h3>
+        <p>Discover what other shoppers think.</p>
+    </div>
+</section>
+
+<footer>
+    <h2>Aavira ✨</h2>
+    <p>Little things. Lovely finds. Beautiful experiences.</p>
+    <p>© 2026 Aavira. All rights reserved.</p>
+</footer>
+
+<script>
+    let cart = JSON.parse(localStorage.getItem("aaviraCart") || "[]");
+
+    function updateCartCount() {
+        document.getElementById("cartCount").textContent =
+            cart.reduce((total, item) => total + Number(item.quantity || 0), 0);
+    }
+
+    function addToCart(name, price) {
+        let item = cart.find(product => product.name === name);
+
+        if (item) {
+            item.quantity++;
+        } else {
+            cart.push({
+                name: name,
+                price: price,
+                quantity: 1
+            });
+        }
+
+        localStorage.setItem("aaviraCart", JSON.stringify(cart));
+        updateCartCount();
+        alert(name + " added to cart!");
+    }
+
+    function searchProducts() {
+        let query = document.getElementById("searchInput").value.toLowerCase().trim();
+        let products = document.querySelectorAll("#productList .product");
+        let count = 0;
+
+        products.forEach(product => {
+            let productName = product.querySelector("h3").textContent.toLowerCase();
+            let match = productName.includes(query);
+
+            product.style.display = match ? "" : "none";
+
+            if (match) count++;
+        });
+
+        document.getElementById("noResults").style.display =
+            count === 0 ? "block" : "none";
+
+        document.getElementById("products").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+    document.getElementById("searchInput").addEventListener("input", searchProducts);
+
+    updateCartCount();
+</script>
+
+</body>
+</html>
