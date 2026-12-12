@@ -4,7 +4,11 @@
 
 Aavira is a full-stack e-commerce web application built using Java, Spring Boot, Thymeleaf and MySQL. It provides a complete online shopping experience with customer and administrator functionality.
 
+## Screenshots
 
+### Homepage
+
+![Aavira Homepage](screenshots/home.png)
 
 \## Features
 
