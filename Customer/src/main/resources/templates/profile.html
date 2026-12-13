@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -172,6 +172,29 @@
             margin: 0 10px;
         }
 
+        .logout-form {
+            display: inline;
+        }
+
+        .logout-btn {
+            margin: 0;
+            padding: 0;
+            background: none;
+            color: #9875ca;
+            border: none;
+            border-radius: 0;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: none;
+            color: #805bb5;
+            transform: none;
+            box-shadow: none;
+        }
+
         footer {
             text-align: center;
             padding: 25px;
@@ -196,8 +219,12 @@
                 font-size: 26px;
             }
 
-            button {
+            button:not(.logout-btn) {
                 width: 100%;
+            }
+
+            .back a {
+                margin: 0 5px;
             }
         }
     </style>
@@ -239,19 +266,25 @@
            th:if="${profileError}"
            th:text="${profileError}"></p>
 
-        <form action="/profile/update" method="post">
+        <form th:action="@{/profile/update}" method="post">
 
-            <label>Full Name</label>
+            <label for="name">Full Name</label>
             <input type="text"
+                   id="name"
                    name="name"
                    th:value="${customer.name}"
-                   required>
+                   required
+                   maxlength="100"
+                   autocomplete="name">
 
-            <label>Email Address</label>
+            <label for="email">Email Address</label>
             <input type="email"
+                   id="email"
                    name="email"
                    th:value="${customer.email}"
-                   required>
+                   required
+                   maxlength="150"
+                   autocomplete="email">
 
             <button type="submit">
                 Save Changes ✨
@@ -283,23 +316,26 @@
            th:if="${passwordError}"
            th:text="${passwordError}"></p>
 
-        <form action="/profile/change-password" method="post">
+        <form th:action="@{/profile/change-password}" method="post">
 
-            <label>Current Password</label>
+            <label for="currentPassword">Current Password</label>
             <input type="password"
+                   id="currentPassword"
                    name="currentPassword"
                    autocomplete="current-password"
                    required>
 
-            <label>New Password</label>
+            <label for="newPassword">New Password</label>
             <input type="password"
+                   id="newPassword"
                    name="newPassword"
                    minlength="6"
                    autocomplete="new-password"
                    required>
 
-            <label>Confirm New Password</label>
+            <label for="confirmPassword">Confirm New Password</label>
             <input type="password"
+                   id="confirmPassword"
                    name="confirmPassword"
                    minlength="6"
                    autocomplete="new-password"
@@ -314,11 +350,23 @@
     </div>
 
     <div class="back">
+
         <a href="/my-orders">My Orders</a>
         |
+
         <a href="/wishlist">My Wishlist</a>
         |
-        <a href="/logout">Logout</a>
+
+        <form th:action="@{/logout}"
+              method="post"
+              class="logout-form">
+
+            <button type="submit" class="logout-btn">
+                Logout
+            </button>
+
+        </form>
+
     </div>
 
 </div>
@@ -329,4 +377,3 @@
 
 </body>
 </html>
-```

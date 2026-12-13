@@ -198,7 +198,7 @@ public String orderSuccess(
         return "redirect:/my-orders";
     }
 
-    model.addAttribute("orderId", id);
+    model.addAttribute("orderId", order.getId());
 
     return "order-success";
 }

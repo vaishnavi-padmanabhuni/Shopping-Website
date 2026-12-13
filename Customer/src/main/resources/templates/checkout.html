@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html>
 <head>
@@ -214,3 +213,153 @@
     <div class="checkout-layout">
 
         <div class="card">
+                       <h3>Delivery Address 📍</h3>
+
+            <textarea
+                id="deliveryAddress"
+                placeholder="Enter your complete delivery address..."
+                required></textarea>
+
+            <p class="message" id="message"></p>
+        </div>
+
+        <div class="card">
+            <h3>Order Summary 🛍️</h3>
+
+            <div id="orderItems"></div>
+
+            <div class="total">
+                <span>Total</span>
+                <span id="totalAmount">₹0</span>
+            </div>
+
+            <button id="placeOrderBtn" onclick="placeOrder()">
+                Place Order 💜
+            </button>
+
+            <p class="secure-note">
+                ✨ Thank you for shopping with Aavira!
+            </p>
+        </div>
+
+    </div>
+
+    <a href="/cart" class="back-link">← Continue Shopping</a>
+
+</div>
+
+<footer>
+    © 2026 Aavira. Made with 💜
+</footer>
+
+<script>
+
+    let cart = JSON.parse(localStorage.getItem("aaviraCart")) || [];
+
+    const orderItems = document.getElementById("orderItems");
+    const totalAmount = document.getElementById("totalAmount");
+    const message = document.getElementById("message");
+    const placeOrderBtn = document.getElementById("placeOrderBtn");
+
+    function displayOrderSummary() {
+
+        orderItems.innerHTML = "";
+
+        let total = 0;
+
+        if (cart.length === 0) {
+            orderItems.innerHTML = "<p>Your cart is empty.</p>";
+            totalAmount.textContent = "₹0";
+            placeOrderBtn.disabled = true;
+            return;
+        }
+
+        cart.forEach(item => {
+
+            const name = item.name || item.productName || item.title || "Product";
+            const price = Number(item.price || item.productPrice || 0);
+            const quantity = Number(item.quantity || 1);
+
+            const subtotal = price * quantity;
+            total += subtotal;
+
+            orderItems.innerHTML += `
+                <div class="summary-item">
+                    <span>${name} × ${quantity}</span>
+                    <span>₹${subtotal.toFixed(2)}</span>
+                </div>
+            `;
+
+        });
+
+        totalAmount.textContent = "₹" + total.toFixed(2);
+    }
+
+    async function placeOrder() {
+
+        const address = document.getElementById("deliveryAddress").value.trim();
+
+        message.textContent = "";
+
+        if (cart.length === 0) {
+            message.textContent = "Your cart is empty.";
+            return;
+        }
+
+        if (address === "") {
+            message.textContent = "Please enter your delivery address.";
+            return;
+        }
+
+        const items = cart.map(item => ({
+            productId: item.productId || item.id,
+            quantity: Number(item.quantity || 1)
+        }));
+
+        if (items.some(item => !item.productId)) {
+            message.textContent = "Some products have invalid details. Please update your cart.";
+            return;
+        }
+
+        placeOrderBtn.disabled = true;
+        placeOrderBtn.textContent = "Placing Order...";
+
+        try {
+
+            const response = await fetch("/orders/place", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    address: address,
+                    items: items
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Unable to place your order.");
+            }
+
+            localStorage.removeItem("aaviraCart");
+
+            window.location.href = "/order-success?id=" + result.orderId;
+
+        } catch (error) {
+
+            message.textContent = error.message || "Something went wrong. Please try again.";
+
+            placeOrderBtn.disabled = false;
+            placeOrderBtn.textContent = "Place Order 💜";
+
+        }
+    }
+
+    displayOrderSummary();
+
+</script>
+
+</body>
+</html>

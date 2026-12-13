@@ -3,6 +3,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Products - Aavira</title>
 
     <style>
@@ -23,13 +24,16 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
         }
 
         header h1 {
             color: #7552a3;
         }
 
-        a { text-decoration: none; }
+        a {
+            text-decoration: none;
+        }
 
         .add-btn {
             background: #9875ca;
@@ -38,9 +42,14 @@
             border-radius: 22px;
         }
 
-        .container { padding: 35px 6%; }
+        .container {
+            padding: 35px 6%;
+            overflow-x: auto;
+        }
 
-        h2 { color: #7552a3; }
+        h2 {
+            color: #7552a3;
+        }
 
         table {
             width: 100%;
@@ -69,11 +78,21 @@
             border-radius: 10px;
         }
 
+        .edit-btn {
+            background: #e8dcff;
+            color: #7552a3;
+            padding: 8px 13px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-right: 5px;
+        }
+
         .delete-btn {
             background: #ffe0e0;
             color: #b33;
             padding: 8px 13px;
             border-radius: 15px;
+            display: inline-block;
         }
 
         .empty {
@@ -84,6 +103,7 @@
 </head>
 
 <body>
+
 <header>
     <h1>AAVIRA ✨ Admin</h1>
 
@@ -91,6 +111,10 @@
         <a href="/" style="color:#493b59;">Dashboard</a>
 
         <form th:action="@{/logout}" method="post" style="margin:0;">
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
             <button type="submit"
                     style="background:#9875ca; color:white; border:none;
                            padding:10px 18px; border-radius:20px; cursor:pointer;">
@@ -100,13 +124,14 @@
     </div>
 </header>
 
-
 <div class="container">
 
     <h2>Manage Products</h2>
 
     <p>
-        <a class="add-btn" href="/products/add">+ Add New Product</a>
+        <a class="add-btn" href="/products/add">
+            + Add New Product
+        </a>
     </p>
 
     <table>
@@ -123,7 +148,9 @@
         </thead>
 
         <tbody>
+
             <tr th:each="product : ${products}">
+
                 <td th:text="${product.id}"></td>
 
                 <td>
@@ -138,17 +165,28 @@
                 </td>
 
                 <td th:text="${product.name}"></td>
+
                 <td th:text="|₹${product.price}|"></td>
+
                 <td th:text="${product.category}"></td>
+
                 <td th:text="${product.description}"></td>
 
-                <td>
+                <td style="white-space:nowrap;">
+
+                    <a class="edit-btn"
+                       th:href="@{/products/edit/{id}(id=${product.id})}">
+                        Edit
+                    </a>
+
                     <a class="delete-btn"
                        th:href="@{/products/delete/{id}(id=${product.id})}"
                        onclick="return confirm('Delete this product?')">
                         Delete
                     </a>
+
                 </td>
+
             </tr>
 
             <tr th:if="${#lists.isEmpty(products)}">
@@ -156,6 +194,7 @@
                     No products added yet.
                 </td>
             </tr>
+
         </tbody>
     </table>
 

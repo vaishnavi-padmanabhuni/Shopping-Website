@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -98,3 +98,103 @@
             gap: 12px;
             margin-top: 25px;
         }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg,#9875ca,#b18bdf);
+            color: white;
+        }
+
+        .secondary-btn {
+            background: #f2eafa;
+            color: #805bb5;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px #9875ca35;
+        }
+
+        .footer-note {
+            color: #a397ad;
+            font-size: 12px;
+            margin-top: 28px;
+        }
+
+        @media(max-width: 480px) {
+            .box {
+                padding: 35px 22px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <div class="brand">AAVIRA ✨</div>
+
+    <div class="success-icon">✓</div>
+
+    <h1>Order Placed Successfully!</h1>
+
+    <h2>Thank you for shopping with Aavira 💜</h2>
+
+    <p class="description">
+        Your order has been received successfully.
+        We're excited to get your products ready for delivery!
+    </p>
+
+    <div class="order-box">
+
+        <div class="order-label">YOUR ORDER NUMBER</div>
+
+        <div class="order-number">
+            #<span th:text="${orderId}">1</span>
+        </div>
+
+    </div>
+
+    <p class="description">
+        You can check your order details and track its status
+        anytime from your My Orders page.
+    </p>
+
+    <div class="buttons">
+
+        <a href="/my-orders" class="btn primary-btn">
+            View My Orders
+        </a>
+
+        <a href="/products" class="btn secondary-btn">
+            Continue Shopping
+        </a>
+
+        <a href="/" class="btn secondary-btn">
+            Back to Home
+        </a>
+
+    </div>
+
+    <p class="footer-note">
+        © 2026 Aavira. Made with 💜
+    </p>
+
+</div>
+
+</body>
+</html>

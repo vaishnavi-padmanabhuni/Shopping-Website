@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -79,4 +79,123 @@
             padding: 15px;
             border: 1px solid #e6dced;
             border-radius: 12px;
-            font-size: 15
+            font-size: 15px;
+            outline: none;
+            color: #493b59;
+            background: #fffaff;
+        }
+
+        input:focus {
+            border-color: #9875ca;
+            box-shadow: 0 0 0 3px #9875ca20;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg,#9875ca,#b18bdf);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px #9875ca55;
+        }
+
+        .error-message {
+            color: #d93025;
+            background: #fff0f0;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #91859b;
+            font-size: 14px;
+        }
+
+        .register-link a,
+        .home-link {
+            color: #9875ca;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .home-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+        }
+
+        @media(max-width: 480px) {
+            .login-box {
+                padding: 30px 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <div class="brand">AAVIRA ✨</div>
+
+    <div class="welcome-icon">💜</div>
+
+    <h2>Welcome Back!</h2>
+
+    <p class="subtitle">
+        Login to continue your shopping journey.
+    </p>
+
+    <div th:if="${error}" class="error-message" th:text="${error}"></div>
+
+    <form th:action="@{/login}" method="post">
+
+        <label for="email">Email Address</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            required>
+
+        <label for="password">Password</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            required>
+
+        <button type="submit" class="login-btn">
+            Login 💜
+        </button>
+
+    </form>
+
+    <div class="register-link">
+        Don't have an account?
+        <a href="/register">Create Account</a>
+    </div>
+
+    <a href="/" class="home-link">← Back to Home</a>
+
+</div>
+
+</body>
+</html>

@@ -14,7 +14,7 @@ public interface OrderItemRepository
         FROM OrderItem i
         WHERE i.productId = :productId
         AND i.customerOrder.customer.id = :customerId
-        AND i.customerOrder.status <> 'Cancelled'
+        AND i.customerOrder.status = 'Delivered'
     """)
     boolean hasPurchasedProduct(
             @Param("customerId") Long customerId,

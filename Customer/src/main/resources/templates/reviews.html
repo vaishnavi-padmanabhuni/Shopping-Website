@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -40,6 +40,7 @@
             display: flex;
             gap: 20px;
             flex-wrap: wrap;
+            align-items: center;
         }
 
         nav a {
@@ -51,6 +52,28 @@
 
         nav a:hover {
             color: #9875ca;
+        }
+
+        .logout-form {
+            display: inline;
+            margin: 0;
+        }
+
+        .logout-btn {
+            padding: 0;
+            margin: 0;
+            background: none;
+            border: none;
+            color: #493557;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: none;
+            color: #9875ca;
+            transform: none;
         }
 
         .container {
@@ -309,7 +332,7 @@
                 font-size: 30px;
             }
 
-            button {
+            button:not(.logout-btn) {
                 width: 100%;
             }
         }
@@ -328,7 +351,20 @@
         <a href="/wishlist">Wishlist ❤️</a>
         <a href="/my-orders">My Orders</a>
         <a href="/profile">My Profile</a>
-        <a href="/logout">Logout</a>
+
+        <form th:action="@{/logout}"
+              method="post"
+              class="logout-form"
+              th:if="${session.customerId != null}">
+
+            <button type="submit" class="logout-btn">
+                Logout
+            </button>
+
+        </form>
+
+        <a th:if="${session.customerId == null}"
+           href="/login">Login</a>
     </nav>
 </header>
 
@@ -428,15 +464,15 @@
 
         <div th:if="${hasPurchased}">
 
-            <form action="/reviews/submit" method="post">
+            <form th:action="@{/reviews/submit}" method="post">
 
                 <input type="hidden"
                        name="productId"
                        th:value="${product.id}">
 
-                <label>Your Rating</label>
+                <label for="rating">Your Rating</label>
 
-                <select name="rating" required>
+                <select id="rating" name="rating" required>
                     <option value="">Select your rating</option>
                     <option value="5"
                             th:selected="${existingReview != null and existingReview.rating == 5}">
@@ -460,9 +496,10 @@
                     </option>
                 </select>
 
-                <label>Your Comment</label>
+                <label for="comment">Your Comment</label>
 
-                <textarea name="comment"
+                <textarea id="comment"
+                          name="comment"
                           rows="5"
                           maxlength="1000"
                           required
@@ -510,4 +547,3 @@
 
 </body>
 </html>
-```

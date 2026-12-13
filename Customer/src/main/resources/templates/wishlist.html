@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -40,6 +39,7 @@
             display: flex;
             gap: 22px;
             flex-wrap: wrap;
+            align-items: center;
         }
 
         nav a {
@@ -51,6 +51,26 @@
         }
 
         nav a:hover {
+            color: #9875ca;
+        }
+
+        nav form {
+            display: inline;
+            margin: 0;
+        }
+
+        nav form button {
+            background: none;
+            border: none;
+            color: #493557;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+            transition: 0.2s;
+        }
+
+        nav form button:hover {
             color: #9875ca;
         }
 
@@ -279,13 +299,16 @@
     <h1>AAVIRA ✨</h1>
 
     <nav>
-        <a href="/">Home</a>
-        <a href="/products">Products</a>
-        <a href="/cart">Cart</a>
-        <a href="/wishlist">Wishlist ❤️</a>
-        <a href="/my-orders">My Orders</a>
-        <a href="/profile">My Profile</a>
-        <a href="/logout">Logout</a>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/products}">Products</a>
+        <a th:href="@{/cart}">Cart</a>
+        <a th:href="@{/wishlist}">Wishlist ❤️</a>
+        <a th:href="@{/my-orders}">My Orders</a>
+        <a th:href="@{/profile}">My Profile</a>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Logout</button>
+        </form>
     </nav>
 </header>
 
@@ -308,7 +331,7 @@
             Explore Aavira and find something you love.
         </p>
 
-        <a href="/products" class="shop-btn">
+        <a th:href="@{/products}" class="shop-btn">
             Explore Products →
         </a>
 
@@ -390,7 +413,9 @@ function addWishlistToCart(button) {
 
     let id = Number(button.dataset.id);
 
-    let existing = cart.find(item => Number(item.id) === id);
+    let existing = cart.find(item =>
+        Number(item.id || item.productId) === id
+    );
 
     if (existing) {
         existing.quantity = Number(existing.quantity || 1) + 1;
@@ -412,4 +437,3 @@ function addWishlistToCart(button) {
 
 </body>
 </html>
-```

@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -373,7 +373,9 @@
         <a href="/wishlist">Wishlist ❤️</a>
         <a href="/my-orders">My Orders</a>
         <a href="/profile">My Profile</a>
-        <a href="/logout">Logout</a>
+       <form th:action="@{/logout}" method="post" style="display:inline;">
+    <button type="submit">Logout</button>
+</form>
     </nav>
 </header>
 
@@ -551,4 +553,3 @@ function addToCart(button) {
 
 </body>
 </html>
-```

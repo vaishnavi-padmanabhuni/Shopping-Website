@@ -4,6 +4,7 @@ package com.shopping.customer.controller;
 import com.shopping.customer.entity.Customer;
 import com.shopping.customer.repository.CustomerRepository;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +31,7 @@ public class LoginController {
     public String loginCustomer(
             @RequestParam String email,
             @RequestParam String password,
+            HttpServletRequest request,
             HttpSession session,
             Model model) {
 
@@ -47,6 +49,8 @@ public class LoginController {
             return "login";
         }
 
+        request.changeSessionId();
+
         session.setAttribute("customerId", customer.getId());
         session.setAttribute("customerName", customer.getName());
         session.setAttribute("customerEmail", customer.getEmail());
@@ -54,7 +58,7 @@ public class LoginController {
         return "redirect:/";
     }
 
-    @GetMapping("/logout")
+    @PostMapping("/logout")
     public String logoutCustomer(HttpSession session) {
 
         session.invalidate();

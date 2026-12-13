@@ -29,6 +29,21 @@ public class ProductController {
         return "add-product";
     }
 
+    @GetMapping("/products/edit/{id}")
+    public String editProductForm(@PathVariable Long id, Model model) {
+
+        Product product = productRepository.findById(id)
+                .orElse(null);
+
+        if (product == null) {
+            return "redirect:/products";
+        }
+
+        model.addAttribute("product", product);
+
+        return "add-product";
+    }
+
     @PostMapping("/products/save")
     public String saveProduct(@ModelAttribute Product product) {
         productRepository.save(product);

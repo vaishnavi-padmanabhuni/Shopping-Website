@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -170,5 +170,165 @@
             margin-top: 18px;
             padding-top: 18px;
         }
+        .total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 2px dashed #e7dced;
+            color: #805bb5;
+            font-size: 19px;
+            font-weight: bold;
+        }
 
-        .total
+        .message {
+            color: #d93025;
+        }
+
+        a {
+            color: #9875ca;
+            text-decoration: none;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 5px 25px #493b5910;
+        }
+
+        .empty h3 {
+            color: #805bb5;
+        }
+
+        .empty p {
+            color: #91859b;
+        }
+
+        .shop-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg,#9875ca,#b18bdf);
+            color: white;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                margin: 25px auto;
+            }
+
+            .order {
+                padding: 18px;
+            }
+
+            .page-heading h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>AAVIRA ✨</h1>
+    <a href="/">← Home</a>
+</header>
+
+<div class="container">
+
+    <div class="page-heading">
+        <h2>My Orders 💜</h2>
+        <p>Track your purchases and view your order details.</p>
+    </div>
+
+    <div th:if="${#lists.isEmpty(orders)}" class="empty">
+
+        <h3>No orders yet! 🛍️</h3>
+
+        <p>Your shopping journey starts here.</p>
+
+        <a href="/products" class="shop-btn">
+            Explore Products
+        </a>
+
+    </div>
+
+    <div th:each="order : ${orders}" class="order">
+
+        <div class="order-header">
+
+            <div>
+                <h3 th:text="'Order #' + ${order.id}">
+                    Order #1
+                </h3>
+
+                <div class="order-date">
+                    Ordered on:
+                    <span th:text="${#temporals.format(order.orderDate, 'dd-MM-yyyy HH:mm')}">
+                        12-12-2026
+                    </span>
+                </div>
+            </div>
+
+            <span class="status"
+                  th:text="${order.status}">
+                Placed
+            </span>
+
+        </div>
+
+        <h4 class="section-title">Ordered Products</h4>
+
+        <div th:each="item : ${order.items}" class="item">
+
+            <div>
+                <div class="item-name"
+                     th:text="${item.productName}">
+                    Product Name
+                </div>
+
+                <div class="item-details">
+                    Quantity:
+                    <span th:text="${item.quantity}">1</span>
+                </div>
+            </div>
+
+            <div class="item-price">
+                ₹<span th:text="${item.price}">500</span>
+            </div>
+
+        </div>
+
+        <h4 class="section-title">Delivery Address</h4>
+
+        <div class="address-box"
+             th:text="${order.address}">
+            Delivery address
+        </div>
+
+        <div class="order-footer">
+
+            <span><strong>Order Total</strong></span>
+
+            <div class="total">
+                ₹<span th:text="${order.totalAmount}">0</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Aavira. Made with 💜
+</footer>
+
+</body>
+</html>
